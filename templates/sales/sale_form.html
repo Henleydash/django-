@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+  <h2>{{ title }}</h2>
+  <form method="post">{% csrf_token %}
+    {{ form.as_div }}
+    <h3>Plats commandés</h3>
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}<div class="msg error">{{ formset.non_form_errors }}</div>{% endif %}
+    {% for f in formset %}<div class="line-box">{{ f.as_div }}</div>{% endfor %}
+    <p class="muted">Pour ajouter d'autres lignes, enregistrez puis modifiez la vente.</p>
+    <button class="btn">Enregistrer</button>
+    <a class="btn ghost" href="{% url 'sales:sale_list' %}">Annuler</a>
+  </form>
+</div>
+{% endblock %}

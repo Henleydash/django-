@@ -1,0 +1,59 @@
+/* Pages de connexion / inscription : fond noir, carte en deux parties */
+:root { --accent: #d97706; }
+* { box-sizing: border-box; }
+body.auth {
+  margin: 0; min-height: 100vh; padding: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  background: #000; color: #111;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.auth-card {
+  display: grid; grid-template-columns: 1fr 1fr;
+  width: 100%; max-width: 900px; min-height: 520px;
+  background: #fff; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 20px 60px rgba(255, 255, 255, .06);
+}
+
+/* partie gauche : image (static/img/auth.webp) ou dégradé si absente */
+.auth-art {
+  display: flex; align-items: flex-end; padding: 1.5rem; color: #fff;
+  background:
+    linear-gradient(rgba(0, 0, 0, .15), rgba(0, 0, 0, .55)),
+    url("../img/auth.webp") center / cover no-repeat,
+    linear-gradient(135deg, #f59e0b, #92400e);
+}
+.auth-art p { margin: 0; max-width: 16rem; font-size: 1.15rem; font-weight: 500; line-height: 1.4; }
+
+/* partie droite : formulaire */
+.auth-form { display: flex; flex-direction: column; justify-content: center; padding: 2.5rem 2.25rem; }
+.brand { display: flex; align-items: center; gap: .55rem; margin-bottom: .35rem;
+  font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+.brand .dot { width: 14px; height: 14px; border-radius: 4px; background: var(--accent); }
+.auth-form h1 { margin: 0 0 1.5rem; font-size: 1rem; font-weight: 500; color: #555; }
+.field { margin-bottom: .9rem; }
+.auth-form label { display: block; margin-bottom: .25rem; font-size: .8rem; font-weight: 500; color: #444; }
+.auth-form input {
+  width: 100%; padding: .7rem .8rem; border: 1px solid #d4d4d8; border-radius: 8px;
+  background: #fff; font: inherit; font-size: .9rem;
+}
+.auth-form input:focus { outline: none; border-color: #111; box-shadow: 0 0 0 3px rgba(0, 0, 0, .08); }
+.auth-form button {
+  width: 100%; margin-top: .4rem; padding: .75rem; border: 0; border-radius: 8px;
+  background: #18181b; color: #fff; font: inherit; font-weight: 600; letter-spacing: .05em;
+  cursor: pointer; transition: background .15s;
+}
+.auth-form button:hover { background: var(--accent); }
+.auth-links { margin: 1.25rem 0 0; font-size: .85rem; color: #555; }
+.auth-links a { color: #111; font-weight: 600; }
+.auth-error { margin: 0 0 1rem; padding: .6rem .8rem; border: 1px solid #fecaca; border-radius: 8px;
+  background: #fef2f2; color: #b91c1c; font-size: .85rem; }
+.errorlist { margin: .25rem 0 0; padding: 0; list-style: none; color: #dc2626; font-size: .8rem; }
+.helptext { margin-top: .2rem; font-size: .72rem; color: #777; }
+.helptext ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+
+/* téléphone : image réduite en bandeau */
+@media (max-width: 720px) {
+  .auth-card { grid-template-columns: 1fr; min-height: 0; }
+  .auth-art { min-height: 120px; }
+  .auth-form { padding: 1.75rem 1.25rem; }
+}

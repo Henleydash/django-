@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Connexion{% endblock %} — CHEZ PREZI 2.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body class="auth">
+  <div class="auth-card">
+    <div class="auth-art"><p>Les meilleurs plats, simplement.</p></div>
+    <div class="auth-form">
+      <div class="brand"><span class="dot"></span> CHEZ PREZI 2.0</div>
+      <h1>{% block heading %}{% endblock %}</h1>
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</body>
+</html>

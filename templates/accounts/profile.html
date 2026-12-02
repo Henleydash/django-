@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+  <h2>Mon profil</h2>
+  <p>{% if user.avatar %}<img class="profile-img" src="{{ user.avatar.url }}" alt="">{% endif %}
+  <span class="badge">{{ user.get_role_display }}</span></p>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_div }}<button class="btn">Mettre à jour</button>
+  <a class="btn ghost" href="{% url 'accounts:password_change' %}">Changer le mot de passe</a></form>
+</div>
+{% endblock %}

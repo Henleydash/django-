@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row"><h2>Catégories</h2><a class="btn" href="{% url 'menu:category_add' %}">+ Ajouter</a></div>
+{% include "generic/_search.html" %}
+<div class="table-wrap"><table>
+  {% for c in object_list %}
+  <tr><td>{{ c.name }}</td><td class="right">
+    <a class="btn small ghost" href="{% url 'menu:category_edit' c.pk %}">Modifier</a>
+    <a class="btn small danger ghost" href="{% url 'menu:category_delete' c.pk %}">Supprimer</a></td></tr>
+  {% empty %}<tr><td class="muted">Aucune catégorie.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

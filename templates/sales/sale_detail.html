@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Vente #{{ object.pk }} <span class="badge">{{ object.get_status_display }}</span></h2>
+  <p class="muted">{{ object.date|date:"d/m/Y H:i" }} — Client : {{ object.client }}</p>
+  <div class="table-wrap"><table>
+    <tr><th>Plat</th><th>Qté</th><th>Prix unit.</th><th class="right">Sous-total</th></tr>
+    {% for l in object.lines.all %}<tr><td>{{ l.dish }}</td><td>{{ l.quantity }}</td><td>{{ l.unit_price }}</td><td class="right">{{ l.line_total }}</td></tr>{% endfor %}
+    <tr><th colspan="3" class="right">Total</th><th class="right">{{ object.total }} FCFA</th></tr>
+  </table></div>
+  <p><a class="btn ghost" href="{% url 'sales:sale_list' %}">← Retour</a>
+  <a class="btn" href="{% url 'sales:sale_edit' object.pk %}">Modifier</a></p>
+</div>
+{% endblock %}

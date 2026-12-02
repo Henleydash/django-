@@ -1,0 +1,88 @@
+:root { --accent: #0f766e; --text: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f1f5f9; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: black; background: black; }
+a { color: var(--accent); text-decoration: none; }
+h1, h2, h3 { margin: 0 0 .75rem; font-weight: 600; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+
+/* navigation */
+header { background: black; border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+header .brand { font-weight: 700; color: var(--text); margin-right: auto; }
+header nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; }
+header nav a, header nav button { color:white; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+header nav a:hover, header nav button:hover { color: var(--accent); }
+
+/* boutons */
+.btn { display: inline-block; padding: .45rem .9rem; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 6px; font: inherit; cursor: pointer; }
+.btn.ghost { background: #fff; color: var(--accent); }
+.btn.danger { border-color: #dc2626; background: #dc2626; }
+.btn.danger.ghost { background: #fff; color: #dc2626; }
+.btn.small { padding: .2rem .6rem; font-size: .85rem; }
+
+/* blocs */
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
+.narrow { max-width: 460px; margin: 1.5rem auto; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.muted { color: var(--muted); }
+.badge { font-size: .75rem; padding: .1rem .5rem; border-radius: 99px; background: #f3f4f6; color: var(--muted); }
+.badge.ok { background: #dcfce7; color: #166534; }
+.badge.wait { background: #fef3c7; color: #92400e; }
+.badge.off { background: #fee2e2; color: #991b1b; }
+
+/* messages */
+.msg { padding: .6rem 1rem; border-radius: 6px; margin-bottom: 1rem; background: #ecfdf5; border: 1px solid #a7f3d0; }
+.msg.error { background: #fef2f2; border-color: #fecaca; }
+
+/* formulaires */
+form p, form .field { margin: 0 0 .9rem; }
+form div > label, form p > label { display: block; font-size: .9rem; margin-bottom: .2rem; }
+input[type=text], input[type=password], input[type=email], input[type=number], input[type=search], select, textarea {
+  width: 100%; padding: .5rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #fde68a; border-color: var(--accent); }
+.helptext, form ul.errorlist { font-size: .8rem; color: var(--muted); }
+form ul.errorlist { color: #dc2626; list-style: none; padding: 0; margin: 0 0 .25rem; }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.filters input, .filters select { flex: 1 1 160px; width: auto; }
+
+/* grille de plats avec images */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.dish { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.dish.off { opacity: .55; }
+.dish img, .dish .noimg { width: 100%; height: 150px; object-fit: cover; display: block; background: #f3f4f6; }
+.dish .noimg { display: grid; place-items: center; font-size: 2.5rem; color: #d1d5db; }
+.dish .body { padding: .75rem; flex: 1; }
+.dish .price { font-weight: 600; }
+.dish .actions { padding: 0 .75rem .75rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+
+/* tableaux */
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: .8rem; color: var(--muted); text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.right { text-align: right; }
+
+/* pagination, statistiques */
+.pager { display: flex; gap: 1rem; justify-content: center; margin: 1rem 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.stat strong { display: block; font-size: 1.5rem; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.profile-img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; background: #f3f4f6; }
+.line-box { border: 1px solid var(--line); border-radius: 6px; padding: .6rem; margin-bottom: .6rem; background: #fcfcfc; }
+
+/* petits écrans */
+@media (max-width: 600px) {
+  .wrap { padding: .75rem; }
+  .row { flex-direction: column; align-items: stretch; }
+  .filters input, .filters select, .filters .btn { flex: 1 1 100%; }
+  .grid { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .dish img, .dish .noimg { height: 110px; }
+  .stat strong { font-size: 1.2rem; }
+}
+@media (max-width: 380px) { .grid { grid-template-columns: 1fr; } }
+
+/* fond bleu-blanc */
+body { background: linear-gradient(160deg, #ffffff 0%, #eff6ff 45%, #dbeafe 100%) fixed; }
+
+

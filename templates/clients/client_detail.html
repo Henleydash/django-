@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ object.full_name }}</h2>
+  <p class="muted">{{ object.email }} · {{ object.phone }} · {{ object.address }}</p>
+  <h3>Historique des ventes</h3>
+  <div class="table-wrap"><table>
+    <tr><th>#</th><th>Date</th><th>Statut</th><th class="right">Total</th></tr>
+    {% for s in object.sales.all %}
+    <tr><td><a href="{% url 'sales:sale_detail' s.pk %}">{{ s.pk }}</a></td><td>{{ s.date|date:"d/m/Y H:i" }}</td>
+    <td>{{ s.get_status_display }}</td><td class="right">{{ s.total }} FCFA</td></tr>
+    {% empty %}<tr><td colspan="4" class="muted">Aucune vente.</td></tr>{% endfor %}
+  </table></div>
+  <p><a class="btn ghost" href="{% url 'clients:client_list' %}">← Retour</a>
+  <a class="btn" href="{% url 'clients:client_edit' object.pk %}">Modifier</a></p>
+</div>
+{% endblock %}

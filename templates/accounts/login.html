@@ -1,0 +1,17 @@
+{% extends "accounts/auth_base.html" %}
+{% block title %}Connexion{% endblock %}
+{% block heading %}Connectez-vous à votre compte{% endblock %}
+{% block content %}
+<form method="post">{% csrf_token %}
+  {% if form.errors %}<div class="auth-error">Identifiant ou mot de passe incorrect.</div>{% endif %}
+  <div class="field">
+    <input type="text" name="username" placeholder="Nom d'utilisateur" value="{{ form.username.value|default:'' }}" autocomplete="username" required autofocus>
+  </div>
+  <div class="field">
+    <input type="password" name="password" placeholder="Mot de passe" autocomplete="current-password" required>
+  </div>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit">CONNEXION</button>
+</form>
+<p class="auth-links">Pas de compte ? <a href="{% url 'accounts:register' %}">S'inscrire ici</a></p>
+{% endblock %}

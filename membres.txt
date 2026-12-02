@@ -1,0 +1,14 @@
+Projet_Python_UTS_INFO_Groupe_01_2026-2027
+Sujet 1 : Gestion de restaurant
+
+Membres du groupe et répartition des modules (au moins 2 modules par étudiant) :
+
+1. NOM Prénom : ZABSONRE Abdul Azize(inscription, connexion , gestion du profil)
+
+2. NOM Prénom : SANA Hassane(gestion des menu, page d'accueil)
+
+3. NOM Prénom : OUEDRAOGO Jairus( gestion des clients, gestion des administrateurs)
+
+4. NOM Prénom : SAWADOGO Hamado(gestion et consultation des ventes )
+
+5. NOM Prénom : DAO Hassan(tableau de bord,et design responsive)

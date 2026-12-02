@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="menu-panel">
+  <img class="menu-logo" src="{% static 'img/logo.svg' %}" alt="Logo" onerror="this.style.display='none'">
+  <p class="menu-kicker">Menu</p>
+  <h2 class="menu-title">Des plats délicieux vous attendent</h2>
+
+  <div class="menu-tools">
+    <input type="search" id="menuSearch" placeholder="Rechercher un plat...">
+    {% if user.is_restaurant_admin %}<a class="btn small" href="{% url 'menu:dish_add' %}">+ Ajouter un plat</a>{% endif %}
+  </div>
+
+  <div class="menu-tabs" id="menuTabs">
+    <button type="button" class="tab active" data-cat="all">Tous</button>
+    {% for c in categories %}<button type="button" class="tab" data-cat="{{ c.id }}">{{ c.name }}</button>{% endfor %}
+  </div>
+
+  <div class="menu-slider">
+  <button type="button" class="menu-arrow prev" id="menuPrev" aria-label="Plats précédents" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <div class="menu-grid" id="menuGrid">
+    {% for d in dishes %}
+    <article class="pcard {% if not d.available %}off{% endif %}" data-cat="{{ d.category_id }}" data-name="{{ d.name|lower }}" title="{{ d.description }}">
+      <div class="pimg">
+        {% if d.image %}<img src="{{ d.image.url }}" alt="{{ d.name }}" loading="lazy">{% else %}<span>🍽</span>{% endif %}
+        {% if user.is_restaurant_admin %}
+        <div class="pact">
+          <a href="{% url 'menu:dish_edit' d.pk %}" title="Modifier">✎</a>
+          <a href="{% url 'menu:dish_delete' d.pk %}" title="Supprimer">✕</a>
+        </div>
+        {% endif %}
+      </div>
+      <h3>{{ d.name }}</h3>
+      <div class="pprice">{{ d.price }} FCFA</div>
+      {% if not d.available %}<span class="ptag">Indisponible</span>{% endif %}
+    </article>
+    {% empty %}
+    <p class="menu-empty">Aucun plat pour le moment.</p>
+    {% endfor %}
+  </div>
+  <button type="button" class="menu-arrow next" id="menuNext" aria-label="Plats suivants" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  </div>
+  <p class="menu-empty" id="menuNone" hidden>Aucun plat trouvé.</p>
+  <div class="menu-dots" id="menuDots"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/menu.js' %}"></script>{% endblock %}

@@ -1,0 +1,58 @@
+/* Thème sombre pour tout le site (chargé après style.css, il en remplace les couleurs) */
+:root {
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --line: #2a2a30;
+  --bg: #0b0b0c;
+  color-scheme: dark;
+}
+html body { background: #0b0b0c; color: var(--text); font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+h1, h2, h3 { letter-spacing: -.01em; }
+
+/* surfaces */
+header { background: #111113; border-bottom-color: var(--line); }
+header nav a, header nav button { color: var(--muted); }
+.card, .dish, .table-wrap { background: #18181b; border-color: var(--line); }
+.line-box { background: #121214; border-color: var(--line); }
+.dish img, .dish .noimg, .profile-img { background: #232328; }
+.dish .noimg { color: #52525b; }
+
+/* champs */
+input[type=text], input[type=password], input[type=email], input[type=number], input[type=search],
+input[type=date], select, textarea { background: #0f0f11; color: var(--text); border-color: #34343b; }
+input::placeholder, textarea::placeholder { color: #71717a; }
+select option { background: #18181b; color: var(--text); }
+input:focus, select:focus, textarea:focus { outline: 2px solid rgba(217, 119, 6, .35); }
+
+/* tableaux */
+th { color: var(--muted); }
+th, td { border-bottom-color: var(--line); }
+tr:hover td { background: rgba(255, 255, 255, .03); }
+
+/* boutons contour */
+.btn.ghost { background: transparent; }
+.btn.danger.ghost { background: transparent; }
+.dish .actions .btn { background: transparent; }
+
+/* pastilles et messages */
+.badge { background: #27272a; color: var(--muted); }
+.badge.ok { background: #052e16; color: #86efac; }
+.badge.wait { background: #422006; color: #fcd34d; }
+.badge.off { background: #450a0a; color: #fca5a5; }
+.msg { background: #052e16; border-color: #166534; color: #bbf7d0; }
+.msg.error { background: #450a0a; border-color: #991b1b; color: #fecaca; }
+.helptext { color: var(--muted); }
+
+/* debut cartes blanches */
+.dish, .table-wrap { background: #fff; border-color: #e5e7eb; color: #1f2937; }
+.dish h3, .dish .price { color: #111827; }
+.dish .muted, .table-wrap .muted, .table-wrap th { color: #6b7280; }
+.table-wrap th, .table-wrap td { border-bottom-color: #e5e7eb; }
+.table-wrap tr:hover td { background: #f9fafb; }
+.table-wrap a:not(.btn) { color: var(--accent); }
+.dish .badge, .table-wrap .badge { background: #f3f4f6; color: #6b7280; }
+.table-wrap .badge.ok { background: #dcfce7; color: #166534; }
+.table-wrap .badge.wait { background: #fef3c7; color: #92400e; }
+.dish .badge.off, .table-wrap .badge.off { background: #fee2e2; color: #991b1b; }
+.dish .noimg { background: #f3f4f6; color: #d1d5db; }
+/* fin cartes blanches */
