@@ -13,15 +13,11 @@ class MenuTests(TestCase):
         Dish.objects.create(name="Riz gras", price=1500, category=cat)
         Dish.objects.create(name="Poulet braisé", price=3000, category=cat)
 
-    def test_home_shows_dishes_and_category_tabs(self):
-        r = self.client.get(reverse("dashboard:home"))
+    def test_menu_page_shows_dishes_and_category_tabs(self):
+        r = self.client.get(reverse("menu:dish_list"))
         self.assertContains(r, "Riz gras")
         self.assertContains(r, "Poulet braisé")
         self.assertContains(r, 'data-cat="all"')
-
-    def test_old_menu_url_redirects_to_home(self):
-        r = self.client.get(reverse("menu:dish_list"))
-        self.assertRedirects(r, reverse("dashboard:home"))
 
     def test_admin_can_add_dish(self):
         cat = Category.objects.first()
@@ -58,7 +54,7 @@ class DishDeleteTests(TestCase):
         self.assertContains(r, "retiré du menu")
         dish.refresh_from_db()
         self.assertTrue(dish.is_archived)
-        self.assertNotContains(self.client.get(reverse("dashboard:home")), "Riz gras")      # plus au menu
+        self.assertNotContains(self.client.get(reverse("menu:dish_list")), "Riz gras")      # plus au menu
         detail = self.client.get(reverse("sales:sale_detail", args=[sale.pk]))
         self.assertContains(detail, "Riz gras")                                              # toujours dans la vente
         sale.refresh_from_db()
@@ -77,4 +73,4 @@ class DishDeleteTests(TestCase):
     def test_category_tab_disappears_when_all_its_dishes_are_archived(self):
         dish, sale, line = self._sold_dish()
         self.client.post(reverse("menu:dish_delete", args=[dish.pk]))
-        self.assertNotContains(self.client.get(reverse("dashboard:home")), 'data-cat="%d"' % self.cat.pk)
+        self.assertNotContains(self.client.get(reverse("menu:dish_list")), 'data-cat="%d"' % self.cat.pk)

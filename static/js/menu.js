@@ -13,7 +13,8 @@
 
   function perPage() {
     var cols = parseInt(getComputedStyle(grid).getPropertyValue("--cols"), 10) || 2;
-    return cols * 2;                       // 2 rangées par page
+    var rows = parseInt(getComputedStyle(grid).getPropertyValue("--rows"), 10) || 2;
+    return cols * rows;                    // colonnes × rangées = plats par page
   }
 
   function filtered() {

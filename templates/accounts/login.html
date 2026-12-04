@@ -1,5 +1,14 @@
 {% extends "accounts/auth_base.html" %}
 {% block title %}Connexion{% endblock %}
+{% block welcome %}
+<section class="auth-welcome">
+  <div class="auth-welcome-content">
+    <div class="auth-welcome-brand"><span></span>G-Resto</div>
+    <h2>Bienvenue chez G-Resto</h2>
+    <p>Gérez votre restaurant simplement, au même endroit.</p>
+  </div>
+</section>
+{% endblock %}
 {% block heading %}Connectez-vous à votre compte{% endblock %}
 {% block content %}
 <form method="post">{% csrf_token %}

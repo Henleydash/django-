@@ -4,20 +4,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Connexion{% endblock %} — CHEZ PREZI 2.0</title>
+  <title>{% block title %}Connexion{% endblock %} — G-Resto</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}?v=6">
 </head>
 <body class="auth">
+  {% block welcome %}{% endblock %}
   <div class="auth-card">
-    <div class="auth-art"><p>Les meilleurs plats, simplement.</p></div>
     <div class="auth-form">
-      <div class="brand"><span class="dot"></span> CHEZ PREZI 2.0</div>
+      <div class="brand"><span class="dot"></span> G-Resto</div>
       <h1>{% block heading %}{% endblock %}</h1>
       {% block content %}{% endblock %}
     </div>
   </div>
+  <script src="{% static 'js/password-toggle.js' %}?v=1"></script>
 </body>
 </html>

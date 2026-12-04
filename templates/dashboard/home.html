@@ -1,52 +1,108 @@
 {% extends "base.html" %}
 {% load static %}
 {% block content %}
-<section class="menu-panel">
-  <img class="menu-logo" src="{% static 'img/logo.svg' %}" alt="Logo" onerror="this.style.display='none'">
-  <p class="menu-kicker">Menu</p>
-  <h2 class="menu-title">Des plats délicieux vous attendent</h2>
-
-  <div class="menu-tools">
-    <input type="search" id="menuSearch" placeholder="Rechercher un plat...">
-    {% if user.is_restaurant_admin %}<a class="btn small" href="{% url 'menu:dish_add' %}">+ Ajouter un plat</a>{% endif %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=3">
+<div class="dash">
+  <div class="dash-top">
+    <div class="seg">
+      {% for d, label in periods %}<a href="?days={{ d }}"{% if d == days %} class="on"{% endif %}>{{ label }}</a>{% endfor %}
+    </div>
   </div>
 
-  <div class="menu-tabs" id="menuTabs">
-    <button type="button" class="tab active" data-cat="all">Tous</button>
-    {% for c in categories %}<button type="button" class="tab" data-cat="{{ c.id }}">{{ c.name }}</button>{% endfor %}
-  </div>
+  <section class="bal">
+    <div class="bal-head"><span>Chiffre d'affaires</span><span>{{ period_label }}</span></div>
+    <div class="bal-amount">{{ totals.revenue|floatformat:"0g" }}<small> FCFA</small>
+      {% if totals.change is not None %}<span class="chg{% if totals.change < 0 %} neg{% endif %}">{% if totals.change > 0 %}+{% endif %}{{ totals.change }}%</span>{% endif %}
+    </div>
+    <div class="bal-row">
+      <div><span>Ventes payées</span><strong>{{ totals.sales_count }}</strong></div>
+      <div><span>Panier moyen</span><strong>{{ totals.avg_ticket|floatformat:"0g" }} FCFA</strong></div>
+    </div>
+    <div class="bal-row">
+      <div><span>En attente</span><strong>{{ totals.pending_amount|floatformat:"0g" }} FCFA</strong></div>
+      <div><span>Clients</span><strong>{{ totals.clients_count }}</strong></div>
+    </div>
+  </section>
 
-  <div class="menu-slider">
-  <button type="button" class="menu-arrow prev" id="menuPrev" aria-label="Plats précédents" hidden>
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-  </button>
-  <div class="menu-grid" id="menuGrid">
-    {% for d in dishes %}
-    <article class="pcard {% if not d.available %}off{% endif %}" data-cat="{{ d.category_id }}" data-name="{{ d.name|lower }}" title="{{ d.description }}">
-      <div class="pimg">
-        {% if d.image %}<img src="{{ d.image.url }}" alt="{{ d.name }}" loading="lazy">{% else %}<span>🍽</span>{% endif %}
-        {% if user.is_restaurant_admin %}
-        <div class="pact">
-          <a href="{% url 'menu:dish_edit' d.pk %}" title="Modifier">✎</a>
-          <a href="{% url 'menu:dish_delete' d.pk %}" title="Supprimer">✕</a>
+  <div class="dash-layout">
+    <div class="dash-main">
+
+      <section class="dcard c-cat">
+        <h3>Ventes par catégorie</h3>
+        <p class="sub">Chiffre d'affaires des ventes payées · {{ period_label }}</p>
+        <div class="donut-row">
+          <div class="chart-box"><canvas id="catChart"></canvas></div>
+          <ul class="legend">
+            {% for c in categories %}
+            <li style="--c: {{ c.color }}"><span class="dot"></span><span>{{ c.label }}</span><span class="pct">{{ c.pct }}%</span><span class="amt">{{ c.value|floatformat:"0g" }}</span></li>
+            {% empty %}<li class="empty">Aucune vente payée sur cette période.</li>{% endfor %}
+          </ul>
         </div>
-        {% endif %}
-      </div>
-      <h3>{{ d.name }}</h3>
-      <div class="pprice">{{ d.price }} FCFA</div>
-      {% if not d.available %}<span class="ptag">Indisponible</span>{% endif %}
-    </article>
-    {% empty %}
-    <p class="menu-empty">Aucun plat pour le moment.</p>
-    {% endfor %}
+      </section>
+
+      <section class="dcard c-top">
+        <h3>Plats les plus vendus</h3>
+        <p class="sub">Quantités vendues · {{ period_label }}</p>
+        <div class="chart-box"><canvas id="topChart"></canvas></div>
+      </section>
+
+      <section class="dcard c-status">
+        <h3>Statut des ventes</h3>
+        <p class="sub">Toutes les ventes de la période</p>
+        <div class="gauge">
+          <canvas id="statusChart"></canvas>
+          <div class="gauge-center"><strong>{{ status_total }}</strong><span>ventes</span></div>
+        </div>
+        <ul class="legend legend-row">
+          {% for s in statuses %}<li style="--c: {{ s.color }}"><span class="dot"></span><span>{{ s.label }}</span><span class="pct">{{ s.pct }}%</span></li>{% endfor %}
+        </ul>
+        <a class="btn-out" href="{% url 'sales:sale_list' %}">Voir toutes les ventes →</a>
+      </section>
+
+      <section class="dcard c-rev">
+        <h3>Évolution du chiffre d'affaires</h3>
+        <p class="sub">Ventes payées par jour · {{ period_label }}</p>
+        <div class="chart-box tall"><canvas id="revChart"></canvas></div>
+      </section>
+
+    </div>
+
+    <aside class="dside">
+      <section class="dcard">
+        <h3>Dernières ventes</h3>
+        <p class="sub">Les plus récentes</p>
+        <ul class="rows">
+          {% for s in recent_sales %}
+          <li>
+            <span class="avatar">{{ s.client.first_name|slice:":1" }}{{ s.client.last_name|slice:":1" }}</span>
+            <div class="rmain"><strong>{{ s.client }}</strong><small>{{ s.date|date:"d/m/Y" }} · <i class="st {{ s.status }}">{{ s.get_status_display }}</i></small></div>
+            <span class="ramt">{{ s.total|floatformat:"0g" }}</span>
+          </li>
+          {% empty %}<li class="empty">Aucune vente.</li>{% endfor %}
+        </ul>
+        <a class="link-more" href="{% url 'sales:sale_list' %}">Tout voir →</a>
+      </section>
+
+      <section class="dcard">
+        <h3>Plats populaires</h3>
+        <p class="sub">{{ period_label }}</p>
+        <ul class="rows">
+          {% for d in top_dishes|slice:":3" %}
+          <li>
+            <span class="thumb">{% if d.image %}<img src="{{ d.image }}" alt="">{% else %}🍽{% endif %}</span>
+            <div class="rmain"><strong>{{ d.label }}</strong><small>{{ d.value }} vendu(s)</small></div>
+            <span class="ramt">{{ d.revenue|floatformat:"0g" }}</span>
+          </li>
+          {% empty %}<li class="empty">Aucune donnée.</li>{% endfor %}
+        </ul>
+      </section>
+    </aside>
   </div>
-  <button type="button" class="menu-arrow next" id="menuNext" aria-label="Plats suivants" hidden>
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-  </button>
-  </div>
-  <p class="menu-empty" id="menuNone" hidden>Aucun plat trouvé.</p>
-  <div class="menu-dots" id="menuDots"></div>
-</section>
+</div>
+{{ charts|json_script:"charts-data" }}
 {% endblock %}
 
-{% block scripts %}<script src="{% static 'js/menu.js' %}"></script>{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/chart.umd.js' %}"></script>
+<script src="{% static 'js/dashboard.js' %}?v=2"></script>
+{% endblock %}

@@ -1,6 +1,5 @@
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import Q
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
@@ -11,25 +10,17 @@ from .models import Category, Dish
 
 
 class DishListView(LoginRequiredMixin, ListView):
-    """Menu visible par tous les utilisateurs connectés, avec recherche + filtre."""
+    """Menu des plats (carrousel) : visible par tous les utilisateurs connectés."""
     model = Dish
     template_name = "menu/dish_list.html"
+    context_object_name = "dishes"
 
     def get_queryset(self):
-        qs = Dish.objects.select_related("category")
-        q = self.request.GET.get("q", "").strip()
-        cat = self.request.GET.get("category")
-        if q:
-            qs = qs.filter(Q(name__icontains=q) | Q(description__icontains=q))
-        if cat:
-            qs = qs.filter(category_id=cat)
-        return qs
+        return Dish.objects.filter(is_archived=False).select_related("category")
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        ctx["categories"] = Category.objects.all()
-        ctx["q"] = self.request.GET.get("q", "")
-        ctx["selected_category"] = self.request.GET.get("category", "")
+        ctx["categories"] = Category.objects.filter(dishes__is_archived=False).distinct()
         return ctx
 
 
