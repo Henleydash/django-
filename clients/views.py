@@ -4,7 +4,7 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
-from accounts.mixins import AdminRequiredMixin
+from accounts.mixins import AdminManagerRequiredMixin, AdminRequiredMixin
 from accounts.models import User
 from config.utils import querystring_without_page
 from .forms import AdminCreateForm, AdminUpdateForm, ClientForm
@@ -66,9 +66,14 @@ class ClientDeleteView(AdminRequiredMixin, DeleteView):
     success_url = reverse_lazy("clients:client_list")
     extra_context = {"back_url": reverse_lazy("clients:client_list")}
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["sale_count"] = self.object.sales.count()
+        return context
+
 
 # ----- Administrateurs -----
-class AdminListView(AdminRequiredMixin, SearchMixin, ListView):
+class AdminListView(AdminManagerRequiredMixin, SearchMixin, ListView):
     model = User
     template_name = "clients/admin_list.html"
     paginate_by = 10
@@ -79,7 +84,7 @@ class AdminListView(AdminRequiredMixin, SearchMixin, ListView):
         return super().get_queryset()
 
 
-class AdminCreateView(AdminRequiredMixin, CreateView):
+class AdminCreateView(AdminManagerRequiredMixin, CreateView):
     model = User
     form_class = AdminCreateForm
     template_name = "generic/form.html"
@@ -87,7 +92,7 @@ class AdminCreateView(AdminRequiredMixin, CreateView):
     extra_context = {"title": "Ajouter un administrateur", "back_url": reverse_lazy("clients:admin_list")}
 
 
-class AdminUpdateView(AdminRequiredMixin, UpdateView):
+class AdminUpdateView(AdminManagerRequiredMixin, UpdateView):
     form_class = AdminUpdateForm
     template_name = "generic/form.html"
     success_url = reverse_lazy("clients:admin_list")
@@ -97,7 +102,7 @@ class AdminUpdateView(AdminRequiredMixin, UpdateView):
         return User.objects.filter(role=User.ROLE_ADMIN)
 
 
-class AdminDeleteView(AdminRequiredMixin, DeleteView):
+class AdminDeleteView(AdminManagerRequiredMixin, DeleteView):
     model = User
     template_name = "generic/confirm_delete.html"
     success_url = reverse_lazy("clients:admin_list")

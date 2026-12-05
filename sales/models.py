@@ -10,7 +10,7 @@ from menu.models import Dish
 class Sale(models.Model):
     STATUS_CHOICES = [("pending", "En attente"), ("paid", "Payée"), ("cancelled", "Annulée")]
 
-    client = models.ForeignKey(Client, on_delete=models.PROTECT, related_name="sales", verbose_name="Client")
+    client = models.ForeignKey(Client, on_delete=models.CASCADE, related_name="sales", verbose_name="Client")
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
     )

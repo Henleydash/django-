@@ -1,11 +1,13 @@
 Projet_Python_UTS_INFO_Groupe_01_2026-2027
 Sujet 1 : Gestion de restaurant
 
+infos Admin: usernanme: admintest, mot de passe: Qwerty2026
+
 Membres du groupe et répartition des modules (au moins 2 modules par étudiant) :
 
 1. NOM Prénom : ZABSONRE Abdul Azize(inscription, connexion , gestion du profil)
 
-2. NOM Prénom : SANA Hassane(gestion des menu, page d'accueil)
+2. NOM Prénom : SANA Hassane(gestion des menu, et des categories)
 
 3. NOM Prénom : OUEDRAOGO Jairus( gestion des clients, gestion des administrateurs)
 

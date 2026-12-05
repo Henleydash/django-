@@ -28,8 +28,7 @@ class HomeByRoleTests(TestCase):
         self.client.login(username="adm", password="pass12345")
         r = self.client.get(reverse("dashboard:home"))
         self.assertEqual(r.status_code, 200)
-        self.assertContains(r, "Bonjour")
-        self.assertContains(r, "Issa")
+        self.assertNotContains(r, "Bonjour")
         self.assertContains(r, "Chiffre d'affaires")
 
     def test_dashboard_works_with_an_empty_database(self):

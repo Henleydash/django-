@@ -27,8 +27,6 @@ class SaleListView(AdminRequiredMixin, ListView):
             qs = qs.filter(status=status)
         if self.request.GET.get("date_from"):
             qs = qs.filter(date__date__gte=self.request.GET["date_from"])
-        if self.request.GET.get("date_to"):
-            qs = qs.filter(date__date__lte=self.request.GET["date_to"])
         return qs
 
     def get_context_data(self, **kwargs):
@@ -37,7 +35,6 @@ class SaleListView(AdminRequiredMixin, ListView):
         ctx["status_choices"] = Sale.STATUS_CHOICES
         ctx["selected_status"] = self.request.GET.get("status", "")
         ctx["date_from"] = self.request.GET.get("date_from", "")
-        ctx["date_to"] = self.request.GET.get("date_to", "")
         ctx["qs"] = querystring_without_page(self.request)
         return ctx
 

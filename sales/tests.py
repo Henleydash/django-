@@ -35,3 +35,13 @@ class SalesTests(TestCase):
         self._post_sale()
         r = self.client.get(reverse("sales:sale_list"), {"status": "cancelled"})
         self.assertNotContains(r, "Awa")
+
+    def test_client_delete_warns_and_deletes_related_sales(self):
+        sale = Sale.objects.create(client=self.cl)
+        response = self.client.get(reverse("clients:client_delete", args=[self.cl.pk]))
+        self.assertContains(response, "la vente liée à ce client sera également supprimée")
+
+        response = self.client.post(reverse("clients:client_delete", args=[self.cl.pk]))
+        self.assertRedirects(response, reverse("clients:client_list"))
+        self.assertFalse(Client.objects.filter(pk=self.cl.pk).exists())
+        self.assertFalse(Sale.objects.filter(pk=sale.pk).exists())

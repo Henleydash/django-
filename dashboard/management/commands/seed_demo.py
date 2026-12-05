@@ -67,12 +67,25 @@ class Command(BaseCommand):
         clients = [Client.objects.get_or_create(first_name=f, last_name=l, defaults={"phone": "70000000"})[0]
                    for f, l in [("Awa", "Ouedraogo"), ("Ibrahim", "Sawadogo"), ("Fatou", "Traore"), ("Moussa", "Kabore")]]
 
-        if not Sale.objects.exists():
-            for _ in range(40):
-                sale = Sale.objects.create(client=random.choice(clients), created_by=admin,
-                                           status=random.choice(["paid"] * 4 + ["pending", "cancelled"]))
-                Sale.objects.filter(pk=sale.pk).update(date=timezone.now() - timedelta(days=random.randint(0, 29)))
-                for d in random.sample(dishes, random.randint(1, 3)):
-                    SaleLine.objects.create(sale=sale, dish=d, quantity=random.randint(1, 3))
-                sale.recompute_total()
+        demo_users = User.objects.filter(username__in=["admin", "admintest"])
+        while Sale.objects.filter(created_by__in=demo_users).count() < 40:
+            sale = Sale.objects.create(client=random.choice(clients), created_by=admin,
+                                       status=random.choice(["paid"] * 4 + ["pending", "cancelled"]))
+            Sale.objects.filter(pk=sale.pk).update(date=timezone.now() - timedelta(days=random.randint(0, 29)))
+            for d in random.sample(dishes, random.randint(1, 3)):
+                SaleLine.objects.create(
+                    sale=sale,
+                    dish=d,
+                    quantity=random.randint(1, 3),
+                    unit_price=d.price,
+                )
+            sale.recompute_total()
+
+        demo_users = User.objects.filter(username__in=["admin", "admintest"])
+        for sale in Sale.objects.filter(created_by__in=demo_users).prefetch_related("lines__dish"):
+            Sale.objects.filter(pk=sale.pk).update(date=timezone.now() - timedelta(days=random.randint(0, 29)))
+            for line in sale.lines.all():
+                line.unit_price = line.dish.price
+                line.save(update_fields=["unit_price"])
+            sale.recompute_total()
         self.stdout.write(self.style.SUCCESS("Données de démo créées. admin / admin1234  |  client / client1234"))

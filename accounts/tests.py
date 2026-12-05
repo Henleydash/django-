@@ -25,6 +25,20 @@ class AccountsTests(TestCase):
         for name in ("sales:sale_list", "clients:client_list", "menu:category_list"):
             self.assertEqual(self.client.get(reverse(name)).status_code, 403)
 
+    def test_other_superuser_cannot_manage_admins(self):
+        User.objects.create_superuser("admin", "admin@example.com", "pass12345")
+        self.client.login(username="admin", password="pass12345")
+        self.assertEqual(self.client.get(reverse("clients:admin_list")).status_code, 403)
+        self.assertEqual(self.client.get(reverse("clients:admin_add")).status_code, 403)
+        self.assertNotContains(self.client.get(reverse("clients:client_list")), "Admins")
+        self.assertEqual(self.client.get(reverse("clients:client_list")).status_code, 200)
+
+    def test_admintest_can_manage_admins(self):
+        User.objects.create_superuser("admintest", "admin@example.com", "pass12345")
+        self.client.login(username="admintest", password="pass12345")
+        self.assertEqual(self.client.get(reverse("clients:admin_list")).status_code, 200)
+        self.assertEqual(self.client.get(reverse("clients:admin_add")).status_code, 200)
+
     def test_anonymous_is_redirected_to_login(self):
         r = self.client.get(reverse("dashboard:home"))
         self.assertEqual(r.status_code, 302)

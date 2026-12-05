@@ -15,6 +15,10 @@ class User(AbstractUser):
     def is_restaurant_admin(self):
         return self.role == self.ROLE_ADMIN
 
+    @property
+    def is_admin_manager(self):
+        return self.is_superuser and self.username == "admintest"
+
     def save(self, *args, **kwargs):
         if self.is_superuser:          # un superuser (createsuperuser) est toujours admin
             self.role = self.ROLE_ADMIN

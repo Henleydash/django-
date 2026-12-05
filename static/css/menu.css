@@ -1,21 +1,37 @@
-/* ===== Navigation : liste « Paramètres » ===== */
+/* ===== Navigation burger ===== */
 header .brand { order: 1; }
-header nav { order: 2; }
-details.settings { order: 3; position: relative; }
-details.settings summary { display: flex; align-items: center; gap: .4rem; list-style: none; cursor: pointer; color: var(--muted); }
-details.settings summary::-webkit-details-marker { display: none; }
-details.settings summary:hover, details.settings[open] summary { color: var(--accent); }
-.menu-pop { position: absolute; right: 0; top: calc(100% + .7rem); z-index: 50; min-width: 200px;
-  display: flex; flex-direction: column; padding: .4rem; background: #18181b;
-  border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, .55); }
-.menu-pop a, .menu-pop button { display: block; width: 100%; padding: .5rem .7rem; border: 0; border-radius: 6px;
-  background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-.menu-pop a:hover, .menu-pop button:hover { background: #27272a; color: var(--accent); }
-.menu-pop hr { width: 100%; margin: .3rem 0; border: 0; border-top: 1px solid var(--line); }
-.menu-pop form { margin: 0; }
-@media (max-width: 700px) {
-  header .wrap > nav { order: 4; width: 100%; }
-  details.settings summary span { display: none; }
+details.site-menu { order: 2; position: relative; margin-left: auto; }
+details.site-menu > summary { display: grid; place-items: center; width: 42px; height: 42px; list-style: none;
+  border-radius: 6px; color: #dbeafe; cursor: pointer; }
+details.site-menu > summary::-webkit-details-marker { display: none; }
+details.site-menu > summary:hover, details.site-menu[open] > summary { background: rgba(255, 255, 255, .14); color: #fff; }
+.site-menu-panel { position: absolute; top: calc(100% + .65rem); right: 0; z-index: 110; display: flex;
+  flex-direction: column; width: min(280px, calc(100vw - 2rem)); padding: .5rem; border: 1px solid #d1d5db;
+  border-radius: 8px; background: #fff; color: #1f2937; box-shadow: 0 12px 30px rgba(0, 0, 0, .2); }
+.site-menu-panel nav, .site-menu-settings { display: flex; flex-direction: column; gap: .15rem; }
+header .site-menu-panel nav a, .site-menu-settings a, .site-menu-settings button { display: block; width: 100%; padding: .6rem .7rem;
+  border: 0; border-radius: 5px; background: transparent; color: #1f2937; font: inherit; text-align: left; cursor: pointer; }
+header .site-menu-panel nav a:hover, .site-menu-panel a:hover, .site-menu-settings button:hover { background: #eff6ff; color: #1d4ed8; }
+header .site-menu-panel nav a.active { background: #dbeafe; color: #1d4ed8; }
+.site-menu-settings { margin-top: .4rem; padding-top: .4rem; border-top: 1px solid #e5e7eb; }
+.site-menu-heading { padding: .35rem .7rem .2rem; color: #6b7280; font-size: .75rem; font-weight: 600; }
+.site-menu-settings form { margin: 0; }
+.profile-link { display: inline-flex !important; align-items: center; gap: .5rem; }
+.nav-profile-avatar, .nav-profile-icon { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; }
+.nav-profile-avatar { object-fit: cover; }
+.nav-profile-icon { padding: 3px; }
+@media (min-width: 701px) {
+  details.site-menu > summary { display: none; }
+  .site-menu-panel { position: static; flex-direction: row; align-items: center; gap: .35rem; width: auto;
+    padding: 0; border: 0; background: transparent; box-shadow: none; }
+  .site-menu-panel nav, .site-menu-settings { flex-direction: row; align-items: center; gap: .15rem; }
+  header .site-menu-panel nav a, .site-menu-settings a, .site-menu-settings button { width: auto; padding: .5rem .55rem; color: #dbeafe; }
+  header .site-menu-panel nav a:hover, .site-menu-panel a:hover, .site-menu-settings button:hover,
+  header .site-menu-panel nav a.active { background: rgba(255, 255, 255, .14); color: #fff; }
+  .site-menu-settings { margin: 0; padding: 0; border: 0; }
+  .site-menu-heading, .profile-link span { display: none; }
+  .site-menu-settings form { display: flex; }
+  .nav-profile-avatar, .nav-profile-icon { width: 32px; height: 32px; flex-basis: 32px; }
 }
 
 /* ===== Accueil : menu des plats ===== */
